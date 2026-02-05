@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-bay-of-many-100 pb-20 relative overflow-x-hidden">
     <!-- HEADER -->
-    <nav class="container mx-auto px-6 py-8 flex items-center justify-between relative z-50">
+    <nav class="container mx-auto px-6 py-8 flex items-center justify-between md:justify-start md:gap-20 relative z-50">
       <div class="text-2xl font-bold tracking-tight text-gray-900 ml-10">commonly</div>
       
       <!-- Desktop Menu -->
@@ -12,7 +12,7 @@
       </div>
 
       <!-- Mobile Burger Button -->
-      <button @click="toggleMenu" class="md:hidden flex flex-col gap-1.5 z-50 focus:outline-none">
+      <button @click="toggleMenu" class="md:hidden flex flex-col gap-1.5 z-50 focus:outline-none ml-auto">
         <span class="block w-6 h-0.5 bg-gray-900 transition-transform duration-300" :class="{'rotate-45 translate-y-2': isMenuOpen}"></span>
         <span class="block w-6 h-0.5 bg-gray-900 transition-opacity duration-300" :class="{'opacity-0': isMenuOpen}"></span>
         <span class="block w-6 h-0.5 bg-gray-900 transition-transform duration-300" :class="{'-rotate-45 -translate-y-2': isMenuOpen}"></span>
