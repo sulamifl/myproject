@@ -5,7 +5,7 @@
       <div class="text-2xl font-bold tracking-tight text-gray-900 ml-10">commonly</div>
       
       <!-- Menu -->
-      <div class="hidden md:flex gap-8 text-gray-600 font-medium mr-10">
+      <div class="hidden md:flex gap-8 text-gray-600 font-medium mr-32">
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Как это работает</a>
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Преимущества</a>
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Контакты</a>
