@@ -1,7 +1,12 @@
 <template>
   <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-bay-of-many-100 pb-20">
-    <nav class="container mx-auto px-6 py-8">
-      <div class="text-2xl font-bold tracking-tight text-gray-900">commonly</div>
+    <nav class="container mx-auto px-6 py-8 flex items-center justify-between">
+      <div class="text-2xl font-bold tracking-tight text-gray-900 ml-10">commonly</div>
+      <div class="flex gap-8 text-gray-600 font-medium">
+        <a href="#" class="hover:text-bay-of-many-600 transition-colors">Как это работает</a>
+        <a href="#" class="hover:text-bay-of-many-600 transition-colors">Преимущества</a>
+        <a href="#" class="hover:text-bay-of-many-600 transition-colors">Контакты</a>
+      </div>
     </nav>
 
     <!-- HERO -->
