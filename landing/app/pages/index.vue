@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import DecryptedText from '@/components/landing/DecryptedText.vue'
+
+useHead({
+  title: 'MathAI — Подготовка к экзаменам по математике',
+  meta: [
+    { name: 'description', content: 'Умная AI-платформа для школьников. Повторяй математику, решай задачи и готовься к экзаменам быстро.' }
+  ]
+})
+</script>
+
 <template>
   <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-bay-of-many-100 pb-20 relative overflow-x-hidden">
     <!-- HEADER -->
@@ -14,8 +25,17 @@
 
     <!-- HERO -->
     <header class="container mx-auto px-6 py-24 md:py-32 text-center max-w-4xl">
-      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
-        Подготовься к экзамену по математике без стресса
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight min-h-[4rem]">
+        <DecryptedText
+          text="Подготовься к экзамену по математике без стресса"
+          :speed="50"
+          :max-iterations="10"
+          :sequential="true"
+          reveal-direction="start"
+          animate-on="view"
+          class-name="text-gray-900"
+          encrypted-class-name="text-bay-of-many-400"
+        />
       </h1>
       <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
         Умная платформа, которая объясняет сложные темы простым языком и тренирует на реальных заданиях.
@@ -30,7 +50,17 @@
     <!-- PROBLEM -->
     <section class="bg-gray-50 py-24">
       <div class="container mx-auto px-6 max-w-5xl">
-        <h2 class="text-3xl font-bold mb-16 text-center">Почему готовиться так сложно?</h2>
+        <h2 class="text-3xl font-bold mb-12 min-h-[3rem]">
+        <DecryptedText
+          text="Почему готовиться так сложно?"
+          :speed="50"
+          :max-iterations="10"
+          reveal-direction="center"
+          animate-on="view"
+          class-name="text-gray-900"
+          encrypted-class-name="text-bay-of-many-400"
+        />
+      </h2>
         <div class="grid md:grid-cols-3 gap-12">
           <div>
             <h3 class="text-xl font-semibold mb-3">Всё забывается</h3>
@@ -92,7 +122,17 @@
     <!-- HOW IT WORKS -->
     <section class="bg-gray-50 py-24">
       <div class="container mx-auto px-6 max-w-5xl text-center">
-        <h2 class="text-3xl font-bold mb-16">Как это работает</h2>
+        <h2 class="text-3xl font-bold mb-12 min-h-[3rem]">
+        <DecryptedText
+          text="Как это работает"
+          :speed="50"
+          :max-iterations="10"
+          reveal-direction="center"
+          animate-on="view"
+          class-name="text-gray-900"
+          encrypted-class-name="text-bay-of-many-400"
+        />
+      </h2>
         <div class="grid md:grid-cols-3 gap-8">
           <div class="text-left">
             <span class="block text-6xl font-bold text-gray-200 mb-4">600+</span> <!-- Placeholder-ish stylized number -->
@@ -117,7 +157,17 @@
     <!-- ADVANTAGES -->
     <section class="py-24">
       <div class="container mx-auto px-6 max-w-6xl">
-        <h2 class="text-3xl font-bold mb-16 text-center">Что ты получаешь</h2>
+        <h2 class="text-3xl font-bold mb-12 min-h-[3rem]">
+        <DecryptedText
+          text="Что ты получаешь"
+          :speed="50"
+          :max-iterations="10"
+          reveal-direction="center"
+          animate-on="view"
+          class-name="text-gray-900"
+          encrypted-class-name="text-bay-of-many-400"
+        />
+      </h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div class="p-6 border border-gray-100 rounded-lg">
             <h3 class="font-bold text-lg mb-2">Быстрее учишься</h3>
@@ -142,7 +192,17 @@
     <!-- FOR WHOM -->
     <section class="bg-gray-50 py-24">
        <div class="container mx-auto px-6 max-w-4xl text-center">
-         <h2 class="text-3xl font-bold mb-12">Для кого это?</h2>
+         <h2 class="text-3xl font-bold mb-12 min-h-[3rem]">
+        <DecryptedText
+          text="Для кого это?"
+          :speed="50"
+          :max-iterations="10"
+          reveal-direction="center"
+          animate-on="view"
+          class-name="text-gray-900"
+          encrypted-class-name="text-bay-of-many-400"
+        />
+      </h2>
          <div class="flex flex-col sm:flex-row gap-8 justify-center">
             <div class="bg-white p-8 rounded-xl border border-gray-100 flex-1">
               <h3 class="text-xl font-bold mb-2">Школьники 11–17 лет</h3>
@@ -178,11 +238,3 @@
   </div>
 </template>
 
-<script setup lang="ts">
-useHead({
-  title: 'MathAI — Подготовка к экзаменам по математике',
-  meta: [
-    { name: 'description', content: 'Умная AI-платформа для школьников. Повторяй математику, решай задачи и готовься к экзаменам быстро.' }
-  ]
-})
-</script>
