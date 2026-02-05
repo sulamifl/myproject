@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-    --color-bay-of-many-50: #eef7ff;
-    --color-bay-of-many-100: #daebff;
-    --color-bay-of-many-200: #bdddff;
-    --color-bay-of-many-300: #90c9ff;
-    --color-bay-of-many-400: #5ba9ff;
-    --color-bay-of-many-500: #3588fc;
-    --color-bay-of-many-600: #1f68f1;
-    --color-bay-of-many-700: #1752de;
-    --color-bay-of-many-800: #1942b4;
-    --color-bay-of-many-900: #1a3b8b;
-    --color-bay-of-many-950: #152656;
+    --color-bay-of-many-50: #eff5ff;
+    --color-bay-of-many-100: #dce9fd;
+    --color-bay-of-many-200: #c0d9fd;
+    --color-bay-of-many-300: #95c2fb;
+    --color-bay-of-many-400: #63a0f7;
+    --color-bay-of-many-500: #3f7df2;
+    --color-bay-of-many-600: #295fe7;
+    --color-bay-of-many-700: #214ad4;
+    --color-bay-of-many-800: #213dac;
+    --color-bay-of-many-900: #21398b;
+    --color-bay-of-many-950: #182453;
 }
