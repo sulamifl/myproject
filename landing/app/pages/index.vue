@@ -1,5 +1,9 @@
 <template>
   <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-bay-of-many-100 pb-20">
+    <nav class="container mx-auto px-6 py-8">
+      <div class="text-2xl font-bold tracking-tight text-gray-900">commonly</div>
+    </nav>
+
     <!-- HERO -->
     <header class="container mx-auto px-6 py-24 md:py-32 text-center max-w-4xl">
       <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
