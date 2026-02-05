@@ -8,8 +8,8 @@ onMounted(() => {
   
   gsap.to('.fade-in-element', {
     autoAlpha: 1,
-    duration: 1,
-    stagger: 0.2,
+    duration: 0.6,
+    stagger: 0.1,
     delay: 0.1,
     ease: 'power2.out'
   })
