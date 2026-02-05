@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-bay-of-many-100 pb-20 relative overflow-x-hidden">
     <!-- HEADER -->
-    <nav class="container mx-auto px-6 py-8 flex items-center justify-start gap-32 relative z-50">
+    <nav class="container mx-auto px-6 py-8 flex items-center justify-start gap-64 relative z-50">
       <div class="text-2xl font-bold tracking-tight text-gray-900 ml-10">commonly</div>
       
       <!-- Menu -->
