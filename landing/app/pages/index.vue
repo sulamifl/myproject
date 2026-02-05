@@ -1,5 +1,19 @@
 <script setup lang="ts">
 import DecryptedText from '@/components/landing/DecryptedText.vue'
+import gsap from 'gsap'
+import { onMounted } from 'vue'
+
+onMounted(() => {
+  gsap.set('.fade-in-element', { autoAlpha: 0 })
+  
+  gsap.to('.fade-in-element', {
+    autoAlpha: 1,
+    duration: 1,
+    stagger: 0.2,
+    delay: 0.1,
+    ease: 'power2.out'
+  })
+})
 
 useHead({
   title: 'MathAI — Подготовка к экзаменам по математике',
@@ -12,11 +26,12 @@ useHead({
 <template>
   <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-bay-of-many-100 pb-20 relative overflow-x-hidden">
     <!-- HEADER -->
-    <nav class="container mx-auto px-6 py-8 flex items-center justify-between relative z-50">
-      <div class="text-2xl font-bold tracking-tight text-gray-900 ml-10">commonly</div>
+    <!-- HEADER -->
+    <nav class="container mx-auto px-6 py-8 flex items-center justify-center relative z-50">
+      <div class="absolute left-6 md:left-10 text-2xl font-bold tracking-tight text-gray-900 fade-in-element opacity-0">commonly</div>
       
       <!-- Menu -->
-      <div class="hidden md:flex gap-8 text-gray-600 font-medium mr-32">
+      <div class="hidden md:flex gap-8 text-gray-600 font-medium fade-in-element opacity-0">
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Как это работает</a>
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Преимущества</a>
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Контакты</a>
@@ -25,7 +40,7 @@ useHead({
 
     <!-- HERO -->
     <header class="container mx-auto px-6 py-24 md:py-32 text-center max-w-4xl">
-      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight min-h-[4rem]">
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight min-h-[4rem] fade-in-element opacity-0">
         <DecryptedText
           text="Подготовься к экзамену по математике без стресса"
           :speed="50"
@@ -37,10 +52,10 @@ useHead({
           encrypted-class-name="text-bay-of-many-400"
         />
       </h1>
-      <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+      <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed fade-in-element opacity-0">
         Умная платформа, которая объясняет сложные темы простым языком и тренирует на реальных заданиях.
       </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-element opacity-0">
         <button class="bg-bay-of-many-600 text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-bay-of-many-700 transition-colors">
           Начать практику
         </button>
