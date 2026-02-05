@@ -1,30 +1,16 @@
 <template>
   <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-bay-of-many-100 pb-20 relative overflow-x-hidden">
     <!-- HEADER -->
-    <nav class="container mx-auto px-6 py-8 flex items-center justify-between md:justify-start md:gap-20 relative z-50">
+    <nav class="container mx-auto px-6 py-8 flex items-center justify-start gap-32 relative z-50">
       <div class="text-2xl font-bold tracking-tight text-gray-900 ml-10">commonly</div>
       
-      <!-- Desktop Menu -->
+      <!-- Menu -->
       <div class="hidden md:flex gap-8 text-gray-600 font-medium">
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Как это работает</a>
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Преимущества</a>
         <a href="#" class="hover:text-bay-of-many-600 transition-colors">Контакты</a>
       </div>
-
-      <!-- Mobile Burger Button -->
-      <button @click="toggleMenu" class="md:hidden flex flex-col gap-1.5 z-50 focus:outline-none ml-auto">
-        <span class="block w-6 h-0.5 bg-gray-900 transition-transform duration-300" :class="{'rotate-45 translate-y-2': isMenuOpen}"></span>
-        <span class="block w-6 h-0.5 bg-gray-900 transition-opacity duration-300" :class="{'opacity-0': isMenuOpen}"></span>
-        <span class="block w-6 h-0.5 bg-gray-900 transition-transform duration-300" :class="{'-rotate-45 -translate-y-2': isMenuOpen}"></span>
-      </button>
     </nav>
-
-    <!-- Mobile Menu Overlay -->
-    <div ref="mobileMenu" class="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center gap-8 text-2xl font-medium opacity-0 invisible md:hidden">
-        <a href="#" @click="toggleMenu" class="hover:text-bay-of-many-600 transition-colors">Как это работает</a>
-        <a href="#" @click="toggleMenu" class="hover:text-bay-of-many-600 transition-colors">Преимущества</a>
-        <a href="#" @click="toggleMenu" class="hover:text-bay-of-many-600 transition-colors">Контакты</a>
-    </div>
 
     <!-- HERO -->
     <header class="container mx-auto px-6 py-24 md:py-32 text-center max-w-4xl">
@@ -193,35 +179,10 @@
 </template>
 
 <script setup lang="ts">
-import gsap from 'gsap';
-
 useHead({
   title: 'MathAI — Подготовка к экзаменам по математике',
   meta: [
     { name: 'description', content: 'Умная AI-платформа для школьников. Повторяй математику, решай задачи и готовься к экзаменам быстро.' }
   ]
 })
-
-const isMenuOpen = ref(false);
-const mobileMenu = ref<HTMLElement | null>(null);
-
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value;
-  
-  if (isMenuOpen.value) {
-    gsap.to(mobileMenu.value, { 
-      autoAlpha: 1, 
-      y: 0, 
-      duration: 0.4, 
-      ease: 'power2.out' 
-    });
-  } else {
-    gsap.to(mobileMenu.value, { 
-      autoAlpha: 0, 
-      y: -20, 
-      duration: 0.3, 
-      ease: 'power2.in' 
-    });
-  }
-};
 </script>
