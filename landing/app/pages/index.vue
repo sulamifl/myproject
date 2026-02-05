@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-blue-100 pb-20">
+  <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-bay-of-many-100 pb-20">
     <!-- HERO -->
     <header class="container mx-auto px-6 py-24 md:py-32 text-center max-w-4xl">
       <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
@@ -9,7 +9,7 @@
         Умная платформа, которая объясняет сложные темы простым языком и тренирует на реальных заданиях.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <button class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-blue-700 transition-colors">
+        <button class="bg-bay-of-many-600 text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-bay-of-many-700 transition-colors">
           Начать практику
         </button>
       </div>
@@ -57,18 +57,18 @@
               </p>
             </div>
           </div>
-          <div class="bg-blue-50 p-8 rounded-xl border border-blue-100">
+          <div class="bg-bay-of-many-50 p-8 rounded-xl border border-bay-of-many-100">
             <ul class="space-y-4">
               <li class="flex items-start gap-3">
-                <span class="text-blue-600 font-bold text-xl">✓</span>
+                <span class="text-bay-of-many-600 font-bold text-xl">✓</span>
                 <span>Мгновенная проверка ответов</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="text-blue-600 font-bold text-xl">✓</span>
+                <span class="text-bay-of-many-600 font-bold text-xl">✓</span>
                 <span>Теория ровно по школьной программе</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="text-blue-600 font-bold text-xl">✓</span>
+                <span class="text-bay-of-many-600 font-bold text-xl">✓</span>
                 <span>Генерация похожих задач для тренировки</span>
               </li>
             </ul>
@@ -84,17 +84,17 @@
         <div class="grid md:grid-cols-3 gap-8">
           <div class="text-left">
             <span class="block text-6xl font-bold text-gray-200 mb-4">600+</span> <!-- Placeholder-ish stylized number -->
-            <div class="text-4xl font-bold text-blue-600 mb-4">1</div>
+            <div class="text-4xl font-bold text-bay-of-many-600 mb-4">1</div>
             <h3 class="text-xl font-bold mb-2">Выбери тему</h3>
             <p class="text-gray-600">Открой раздел, который нужно подтянуть, или выбери вариант экзамена.</p>
           </div>
           <div class="text-left">
-             <div class="text-4xl font-bold text-blue-600 mb-4">2</div>
+             <div class="text-4xl font-bold text-bay-of-many-600 mb-4">2</div>
             <h3 class="text-xl font-bold mb-2">Решай с подсказками</h3>
             <p class="text-gray-600">Если застрял — AI подскажет ход решения, не давая готовый ответ сразу.</p>
           </div>
           <div class="text-left">
-             <div class="text-4xl font-bold text-blue-600 mb-4">3</div>
+             <div class="text-4xl font-bold text-bay-of-many-600 mb-4">3</div>
             <h3 class="text-xl font-bold mb-2">Закрепляй результат</h3>
             <p class="text-gray-600">Система подберет похожие задачи, чтобы ты точно запомнил метод.</p>
           </div>
@@ -150,7 +150,7 @@
         <h2 class="text-3xl md:text-4xl font-bold mb-8 text-gray-900">
           Сдай экзамен на отлично, начав подготовку сегодня
         </h2>
-        <button class="bg-blue-600 text-white px-10 py-5 rounded-lg text-xl font-medium hover:bg-blue-700 transition-colors inline-block">
+        <button class="bg-bay-of-many-600 text-white px-10 py-5 rounded-lg text-xl font-medium hover:bg-bay-of-many-700 transition-colors inline-block">
           Попробовать бесплатно
         </button>
       </div>
