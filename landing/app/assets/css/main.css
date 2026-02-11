@@ -1,15 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-    --color-bay-of-many-50: #eff5ff;
-    --color-bay-of-many-100: #dce9fd;
-    --color-bay-of-many-200: #c0d9fd;
-    --color-bay-of-many-300: #95c2fb;
-    --color-bay-of-many-400: #63a0f7;
-    --color-bay-of-many-500: #3f7df2;
-    --color-bay-of-many-600: #295fe7;
-    --color-bay-of-many-700: #214ad4;
-    --color-bay-of-many-800: #213dac;
-    --color-bay-of-many-900: #21398b;
-    --color-bay-of-many-950: #182453;
+    --color-dark-blue-50: #eaf1ff;
+    --color-dark-blue-100: #d8e4ff;
+    --color-dark-blue-200: #b9cbff;
+    --color-dark-blue-300: #8ea8ff;
+    --color-dark-blue-400: #6277ff;
+    --color-dark-blue-500: #3e48ff;
+    --color-dark-blue-600: #241dff;
+    --color-dark-blue-700: #180edd;
+    --color-dark-blue-800: #1812c1;
+    --color-dark-blue-900: #153bbe;
+    --color-dark-blue-950: #110f57;
+    --font-nunito: "Nunito", sans-serif;
+    --font-syne: "Syne", sans-serif;
+}
+
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 {
+    animation-delay: 100ms;
+}
+
+.delay-200 {
+    animation-delay: 200ms;
+}
+
+.delay-300 {
+    animation-delay: 300ms;
+}
+
+.delay-400 {
+    animation-delay: 400ms;
+}
+
+.delay-500 {
+    animation-delay: 500ms;
+}
+
+.delay-600 {
+    animation-delay: 600ms;
+}
+
+.delay-700 {
+    animation-delay: 700ms;
 }
