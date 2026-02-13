@@ -27,10 +27,10 @@ useHead({
 
       <!-- Right: Auth Buttons -->
       <div class="absolute right-8 md:right-24 flex items-center gap-4">
-        <button class="text-white hover:text-dark-blue-400 font-medium transition-colors">
+        <button class="text-white hover:text-dark-blue-300 font-medium transition-colors hover:scale-105 active:scale-95 duration-200">
           Log in
         </button>
-        <button class="bg-dark-blue-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-dark-blue-500 transition-colors">
+        <button class="bg-dark-blue-600 text-white px-5 py-2.5 rounded-lg font-medium hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg shadow-dark-blue-900/40">
           Sign up
         </button>
       </div>
@@ -40,15 +40,15 @@ useHead({
 
     <!-- HERO -->
     <header class="w-full bg-black px-12 md:px-32 min-h-[85vh] flex flex-col justify-center items-center pb-16 md:pb-24 relative overflow-hidden">
-      <!-- Background Glow -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-dark-blue-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+      <!-- Background Glows -->
+      <div class="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-purple-600/30 rounded-full blur-[100px] pointer-events-none -translate-x-1/2 -translate-y-1/2 mix-blend-screen"></div>
       
       <div class="w-full max-w-4xl text-center mx-auto">
         <h1 class="text-3xl md:text-5xl text-dark-blue-400 font-black font-nunito tracking-tight mb-8 leading-tight min-h-[4rem] animate-fade-up delay-100">
           Сдай экзамены по математике на максимальный балл без стресса и репетиторов
         </h1>
         <div class="flex justify-center animate-fade-up delay-200">
-          <button class="bg-dark-blue-600 text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-dark-blue-500 transition-colors shadow-lg shadow-dark-blue-900/20">
+          <button class="bg-dark-blue-600 text-white px-8 py-4 rounded-lg text-lg font-medium hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg shadow-dark-blue-900/40">
             Начать практику
           </button>
         </div>
@@ -61,32 +61,43 @@ useHead({
         <h2 class="text-3xl font-black font-syne mb-12 min-h-[3rem] text-center text-dark-blue-400 animate-fade-up delay-300">
         Частые проблемы школьников:
       </h2>
-        <div class="grid md:grid-cols-3 gap-12">
-          <div class="animate-fade-up delay-400">
-            <h3 class="text-xl font-semibold mb-3 flex items-baseline gap-3">
-              <span class="text-4xl text-dark-blue-500 font-bold opacity-80">1.</span>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Problem 1 -->
+          <div class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-dark-blue-500/30 transition-all duration-300 hover:-translate-y-1 animate-fade-up delay-400">
+            <div class="w-12 h-12 rounded-full bg-dark-blue-900/30 flex items-center justify-center text-dark-blue-400 font-black text-xl mb-6 group-hover:bg-dark-blue-600 group-hover:text-white transition-colors border border-dark-blue-500/20">
+              1
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-dark-blue-300 transition-colors">
               Большие пробелы
             </h3>
-            <p class="text-dark-blue-200 text-lg leading-relaxed">
-              сидишь на уроке и не понимаешь что происходит
+            <p class="text-gray-400 leading-relaxed text-base group-hover:text-gray-300 transition-colors">
+              Сидишь на уроке и не понимаешь что происходит, потому что упустил материал прошлых лет.
             </p>
           </div>
-          <div class="animate-fade-up delay-500">
-            <h3 class="text-xl font-semibold mb-3 flex items-baseline gap-3">
-              <span class="text-4xl text-dark-blue-500 font-bold opacity-80">2.</span>
-              нехватка дисциплины
+
+          <!-- Problem 2 -->
+          <div class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-dark-blue-500/30 transition-all duration-300 hover:-translate-y-1 animate-fade-up delay-500">
+            <div class="w-12 h-12 rounded-full bg-dark-blue-900/30 flex items-center justify-center text-dark-blue-400 font-black text-xl mb-6 group-hover:bg-dark-blue-600 group-hover:text-white transition-colors border border-dark-blue-500/20">
+              2
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-dark-blue-300 transition-colors">
+              Нехватка дисциплины
             </h3>
-            <p class="text-dark-blue-200 text-lg leading-relaxed">
-              осталось мало времени а ты ничего не выучил
+            <p class="text-gray-400 leading-relaxed text-base group-hover:text-gray-300 transition-colors">
+              Осталось мало времени до экзамена, а ты ничего не выучил и постоянно откладываешь.
             </p>
           </div>
-          <div class="animate-fade-up delay-600">
-            <h3 class="text-xl font-semibold mb-3 flex items-baseline gap-3">
-              <span class="text-4xl text-dark-blue-500 font-bold opacity-80">3.</span>
+
+          <!-- Problem 3 -->
+          <div class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-dark-blue-500/30 transition-all duration-300 hover:-translate-y-1 animate-fade-up delay-600">
+            <div class="w-12 h-12 rounded-full bg-dark-blue-900/30 flex items-center justify-center text-dark-blue-400 font-black text-xl mb-6 group-hover:bg-dark-blue-600 group-hover:text-white transition-colors border border-dark-blue-500/20">
+              3
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-dark-blue-300 transition-colors">
               Отсутствие практики
             </h3>
-            <p class="text-dark-blue-200 text-lg leading-relaxed">
-              ты вроде понимаешь тему но не готов к формату и экзаменационным задачам
+            <p class="text-gray-400 leading-relaxed text-base group-hover:text-gray-300 transition-colors">
+              Вроде понимаешь тему, но теряешься перед форматом экзаменационных задач.
             </p>
           </div>
         </div>
@@ -105,21 +116,50 @@ useHead({
               </p>
             </div>
           </div>
-          <div class="bg-white/10 p-8 rounded-xl border border-white/20 backdrop-blur-sm">
-            <ul class="space-y-4">
-              <li class="flex items-start gap-3">
-                <span class="text-dark-blue-200 font-bold text-xl">✓</span>
-                <span>Короткие видео-объяснения</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-dark-blue-200 font-bold text-xl">✓</span>
-                <span>Пошаговые алгоритмы решения</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-dark-blue-200 font-bold text-xl">✓</span>
-                <span>Учись в удобное время</span>
-              </li>
-            </ul>
+          <div class="relative group">
+            <div class="absolute -inset-[1px] bg-gradient-to-r from-dark-blue-500 to-purple-500 rounded-2xl opacity-20 blur-sm pointer-events-none"></div>
+            <div class="relative bg-black p-8 rounded-2xl border border-white/5 shadow-2xl overflow-hidden">
+             <!-- Corner Gradients -->
+              <div class="absolute top-0 right-0 w-32 h-32 bg-dark-blue-600/10 blur-[50px] rounded-full pointer-events-none"></div>
+              <div class="absolute bottom-0 left-0 w-32 h-32 bg-purple-600/10 blur-[50px] rounded-full pointer-events-none"></div>
+              
+              <ul class="space-y-8 relative z-10">
+                <li class="flex items-start gap-5">
+                   <div class="mt-1 min-w-[24px] text-dark-blue-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block text-white font-bold text-lg mb-1">Короткие видео-объяснения</span>
+                    <span class="text-gray-400 leading-relaxed">Только суть, без воды и лишней теории</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-5">
+                   <div class="mt-1 min-w-[24px] text-dark-blue-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-7">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 17.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block text-white font-bold text-lg mb-1">Пошаговые алгоритмы</span>
+                    <span class="text-gray-400 leading-relaxed">Понятные схемы решения для каждого типа задач</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-5">
+                   <div class="mt-1 min-w-[24px] text-dark-blue-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block text-white font-bold text-lg mb-1">Учись в удобное время</span>
+                    <span class="text-gray-400 leading-relaxed">Доступ к платформе 24/7 с любого устройства</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -161,7 +201,7 @@ useHead({
               <li class="flex items-center gap-2"><span class="text-dark-blue-400">✓</span> Видеоразборы</li>
               <li class="flex items-center gap-2"><span class="text-dark-blue-400">✓</span> Статистика</li>
             </ul>
-            <button class="w-full py-3 rounded-lg bg-dark-blue-600 text-white font-medium hover:bg-dark-blue-500 transition-colors shadow-lg shadow-dark-blue-600/25">
+            <button class="w-full py-3 rounded-lg bg-dark-blue-600 text-white font-medium hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg shadow-dark-blue-600/25">
               Начать бесплатно
             </button>
           </div>

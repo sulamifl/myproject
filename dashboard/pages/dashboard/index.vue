@@ -4,15 +4,15 @@ export const description = "A dashboard with sidebar, data table, and analytics 
 </script>
 
 <script setup lang="ts">
-import AppSidebar from "@/components/AppSidebar.vue"
-import ChartAreaInteractive from "@/components/ChartAreaInteractive.vue"
-import DataTable from "@/components/DataTable.vue"
-import SectionCards from "@/components/SectionCards.vue"
-import SiteHeader from "@/components/SiteHeader.vue"
+import AppSidebar from '@/components/AppSidebar.vue'
+import ChartAreaInteractive from '@/components/ChartAreaInteractive.vue'
+import DataTable from '@/components/DataTable.vue'
+import SectionCards from '@/components/SectionCards.vue'
+import SiteHeader from '@/components/SiteHeader.vue'
 import {
   SidebarInset,
   SidebarProvider,
-} from "@/components/ui/sidebar"
+} from '@/components/ui/sidebar'
 
 const data = [
   {

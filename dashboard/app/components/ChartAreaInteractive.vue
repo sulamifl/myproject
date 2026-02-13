@@ -185,29 +185,29 @@ const filterRange = computed(() => {
 </script>
 
 <template>
-  <Card class="pt-0">
-    <CardHeader class="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
+  <Card class="pt-0 bg-black border-white/10 text-white">
+    <CardHeader class="flex items-center gap-2 space-y-0 border-b border-white/10 py-5 sm:flex-row">
       <div class="grid flex-1 gap-1">
-        <CardTitle>Area Chart - Interactive</CardTitle>
-        <CardDescription>
-          Showing total visitors for the last 3 months
+        <CardTitle class="font-bold font-syne">Learning Activity</CardTitle>
+        <CardDescription class="text-gray-400">
+          Topics studied and problems solved over time
         </CardDescription>
       </div>
       <Select v-model="timeRange">
         <SelectTrigger
-          class="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
+          class="hidden w-[160px] rounded-lg sm:ml-auto sm:flex bg-white/5 border-white/10 text-white"
           aria-label="Select a value"
         >
           <SelectValue placeholder="Last 3 months" />
         </SelectTrigger>
-        <SelectContent class="rounded-xl">
-          <SelectItem value="90d" class="rounded-lg">
+        <SelectContent class="rounded-xl bg-black border-white/10 text-white">
+          <SelectItem value="90d" class="rounded-lg hover:bg-white/10">
             Last 3 months
           </SelectItem>
-          <SelectItem value="30d" class="rounded-lg">
+          <SelectItem value="30d" class="rounded-lg hover:bg-white/10">
             Last 30 days
           </SelectItem>
-          <SelectItem value="7d" class="rounded-lg">
+          <SelectItem value="7d" class="rounded-lg hover:bg-white/10">
             Last 7 days
           </SelectItem>
         </SelectContent>
@@ -219,19 +219,19 @@ const filterRange = computed(() => {
           :data="filterRange"
           :svg-defs="svgDefs"
           :margin="{ left: -40 }"
-          :y-domain="[0, 1200]"
+          :y-domain="[0, 1000]"
         >
           <VisArea
             :x="(d: Data) => d.date"
             :y="[(d: Data) => d.mobile, (d: Data) => d.desktop]"
             :color="(d: Data, i: number) => ['url(#fillMobile)', 'url(#fillDesktop)'][i]"
-            :opacity="0.6"
+            :opacity="0.4"
           />
           <VisLine
             :x="(d: Data) => d.date"
             :y="[(d: Data) => d.mobile, (d: Data) => d.mobile + d.desktop]"
-            :color="(d: Data, i: number) => [chartConfig.mobile.color, chartConfig.desktop.color][i]"
-            :line-width="1"
+            :color="(d: Data, i: number) => ['#3e48ff', '#6277ff'][i]"
+            :line-width="2"
           />
           <VisAxis
             type="x"
@@ -247,12 +247,14 @@ const filterRange = computed(() => {
                 day: 'numeric',
               })
             }"
+            class="text-gray-500"
           />
           <VisAxis
             type="y"
             :num-ticks="3"
             :tick-line="false"
             :domain-line="false"
+            class="text-gray-500"
           />
           <ChartTooltip />
           <ChartCrosshair
@@ -264,7 +266,7 @@ const filterRange = computed(() => {
                 })
               },
             })"
-            :color="(d: Data, i: number) => [chartConfig.mobile.color, chartConfig.desktop.color][i % 2]"
+            :color="(d: Data, i: number) => ['#3e48ff', '#6277ff'][i % 2]"
           />
         </VisXYContainer>
 

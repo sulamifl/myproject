@@ -5,6 +5,10 @@ export const description = "A two column login page with a cover image."
 <script setup lang="ts">
 import { GalleryVerticalEnd } from "lucide-vue-next"
 import LoginForm from "@/components/LoginForm.vue"
+
+definePageMeta({
+  layout: false
+})
 </script>
 
 <template>
@@ -26,7 +30,7 @@ import LoginForm from "@/components/LoginForm.vue"
     </div>
     <div class="bg-muted relative hidden lg:block">
       <img
-        src="/placeholder.svg"
+        src="/background.jpg"
         alt="Image"
         class="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
       >

@@ -21,7 +21,7 @@ import type {
   SortingState,
   VisibilityState,
 } from "@tanstack/vue-table"
-import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers"
+import { restrictToVerticalAxis } from "@dnd-kit/modifiers"
 import {
   IconChevronDown,
   IconChevronLeft,
@@ -351,7 +351,7 @@ const table = useVueTable({
       class="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6"
     >
       <div class="overflow-hidden rounded-lg border">
-        <DragDropProvider :modifiers="[RestrictToVerticalAxis]">
+        <DragDropProvider :modifiers="[restrictToVerticalAxis]">
           <Table>
             <TableHeader class="bg-muted sticky top-0 z-10">
               <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">

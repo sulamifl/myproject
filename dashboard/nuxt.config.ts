@@ -2,7 +2,11 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
+  srcDir: 'app',
   ssr: false,
+  app: {
+    baseURL: '/dashboard'
+  },
   devtools: { enabled: true },
   modules: [
     '@nuxt/eslint',
@@ -12,7 +16,7 @@ export default defineNuxtConfig({
   ],
   shadcn: {
     prefix: '',
-    componentDir: 'components/ui',
+    componentDir: './app/components/ui',
   },
   css: ['~/assets/css/tailwind.css'],
   vite: {

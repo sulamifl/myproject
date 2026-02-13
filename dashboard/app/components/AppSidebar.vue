@@ -1,19 +1,16 @@
+```
 <script setup lang="ts">
 import {
-  IconCamera,
+  IconBook,
+  IconBrain,
   IconChartBar,
-  IconDashboard,
-  IconDatabase,
-  IconFileAi,
-  IconFileDescription,
-  IconFolder,
-  IconHelp,
-  IconInnerShadowTop,
-  IconListDetails,
-  IconReport,
-  IconSearch,
+  IconCircleCheck,
+  IconDelta,
+  IconFileText,
+  IconLayoutDashboard,
+  IconMessageChatbot,
   IconSettings,
-  IconUsers,
+  IconTower,
 } from "@tabler/icons-vue"
 
 import NavDocuments from '@/components/NavDocuments.vue'
@@ -32,83 +29,47 @@ import {
 
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    name: "Student",
+    email: "student@commonly.app",
+    avatar: "https://avatar.vercel.sh/student",
   },
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
-      icon: IconDashboard,
+      url: "/dashboard",
+      icon: IconLayoutDashboard,
+      isActive: true,
     },
     {
-      title: "Lifecycle",
+      title: "Math Topics",
       url: "#",
-      icon: IconListDetails,
+      icon: IconBook,
+      items: [
+        { title: "Algebra", url: "#" },
+        { title: "Geometry", url: "#" },
+        { title: "Trigonometry", url: "#" },
+        { title: "Calculus", url: "#" },
+      ],
     },
     {
-      title: "Analytics",
+      title: "Practice",
+      url: "#",
+      icon: IconCircleCheck,
+      items: [
+        { title: "Problem Sets", url: "#" },
+        { title: "Mock Exams", url: "#" },
+        { title: "Previous Tasks", url: "#" },
+      ],
+    },
+    {
+      title: "AI Math Tutor",
+      url: "#",
+      icon: IconMessageChatbot,
+    },
+    {
+      title: "Statistics",
       url: "#",
       icon: IconChartBar,
-    },
-    {
-      title: "Projects",
-      url: "#",
-      icon: IconFolder,
-    },
-    {
-      title: "Team",
-      url: "#",
-      icon: IconUsers,
-    },
-  ],
-  navClouds: [
-    {
-      title: "Capture",
-      icon: IconCamera,
-      isActive: true,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Proposal",
-      icon: IconFileDescription,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Prompts",
-      icon: IconFileAi,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
     },
   ],
   navSecondary: [
@@ -117,39 +78,12 @@ const data = {
       url: "#",
       icon: IconSettings,
     },
-    {
-      title: "Get Help",
-      url: "#",
-      icon: IconHelp,
-    },
-    {
-      title: "Search",
-      url: "#",
-      icon: IconSearch,
-    },
-  ],
-  documents: [
-    {
-      name: "Data Library",
-      url: "#",
-      icon: IconDatabase,
-    },
-    {
-      name: "Reports",
-      url: "#",
-      icon: IconReport,
-    },
-    {
-      name: "Word Assistant",
-      url: "#",
-      icon: IconFileDescription,
-    },
   ],
 }
 </script>
 
 <template>
-  <Sidebar collapsible="offcanvas">
+  <Sidebar collapsible="offcanvas" class="bg-black text-white border-r-white/10">
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>
@@ -157,9 +91,9 @@ const data = {
             as-child
             class="data-[slot=sidebar-menu-button]:!p-1.5"
           >
-            <a href="#">
-              <IconInnerShadowTop class="!size-5" />
-              <span class="text-base font-semibold">Acme Inc.</span>
+            <a href="/dashboard">
+              <IconDelta class="!size-5 text-dark-blue-400" />
+              <span class="text-xl font-black font-syne tracking-tight text-white hover:text-dark-blue-400 transition-colors">commonly</span>
             </a>
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -167,7 +101,6 @@ const data = {
     </SidebarHeader>
     <SidebarContent>
       <NavMain :items="data.navMain" />
-      <NavDocuments :items="data.documents" />
       <NavSecondary :items="data.navSecondary" class="mt-auto" />
     </SidebarContent>
     <SidebarFooter>
