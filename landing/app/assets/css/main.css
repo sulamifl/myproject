@@ -1,17 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-    --color-dark-blue-50: #eaf1ff;
-    --color-dark-blue-100: #d8e4ff;
-    --color-dark-blue-200: #b9cbff;
-    --color-dark-blue-300: #8ea8ff;
-    --color-dark-blue-400: #6277ff;
-    --color-dark-blue-500: #3e48ff;
-    --color-dark-blue-600: #241dff;
-    --color-dark-blue-700: #180edd;
-    --color-dark-blue-800: #1812c1;
-    --color-dark-blue-900: #153bbe;
-    --color-dark-blue-950: #110f57;
+    --color-brand-purple: #7c5dfa;
+    --color-brand-purple-deep: #6a46f2;
+    --font-heading: "Manrope", sans-serif;
+    --font-body: "Inter", sans-serif;
     --font-nunito: "Nunito", sans-serif;
     --font-syne: "Syne", sans-serif;
 }
@@ -20,7 +13,7 @@
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(50px);
     }
 
     to {
@@ -31,33 +24,50 @@
 
 .animate-fade-up {
     opacity: 0;
-    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .delay-100 {
-    animation-delay: 100ms;
+    animation-delay: 150ms;
 }
 
 .delay-200 {
-    animation-delay: 200ms;
-}
-
-.delay-300 {
     animation-delay: 300ms;
 }
 
+.delay-300 {
+    animation-delay: 450ms;
+}
+
 .delay-400 {
-    animation-delay: 400ms;
-}
-
-.delay-500 {
-    animation-delay: 500ms;
-}
-
-.delay-600 {
     animation-delay: 600ms;
 }
 
+.delay-500 {
+    animation-delay: 750ms;
+}
+
+.delay-600 {
+    animation-delay: 900ms;
+}
+
 .delay-700 {
-    animation-delay: 700ms;
+    animation-delay: 1050ms;
+}
+
+.scroll-up {
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.scroll-up.is-visible {
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scroll-fade {
+    opacity: 0;
+}
+
+.scroll-fade.is-visible {
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

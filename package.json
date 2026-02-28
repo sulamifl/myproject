@@ -4,6 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev:landing": "pnpm --filter landing dev",
+    "dev:dashboard": "pnpm --filter dashboard dev --port 3001",
+    "dev": "start cmd /k \"pnpm dev:landing\" & start cmd /k \"pnpm dev:dashboard\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

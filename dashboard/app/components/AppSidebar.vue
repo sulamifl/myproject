@@ -15,8 +15,10 @@ import {
 
 import NavDocuments from '@/components/NavDocuments.vue'
 import NavMain from '@/components/NavMain.vue'
+import NavCourses from '@/components/NavCourses.vue'
 import NavSecondary from '@/components/NavSecondary.vue'
 import NavUser from '@/components/NavUser.vue'
+import { useCourses } from '@/composables/useCourses'
 import {
   Sidebar,
   SidebarContent,
@@ -26,6 +28,23 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { useMathState } from '@/composables/useMathState'
+
+const { selectedLevel } = useMathState()
+const { selectedCourses } = useCourses()
+
+const levels = [
+  { value: '1-4', label: '1-4 класс' },
+  { value: '5-8', label: '5-8 класс' },
+  { value: '9-11', label: '9-11 класс' },
+]
 
 const data = {
   user: {
@@ -35,46 +54,41 @@ const data = {
   },
   navMain: [
     {
-      title: "Dashboard",
+      title: "Главная",
       url: "/dashboard",
       icon: IconLayoutDashboard,
       isActive: true,
     },
     {
-      title: "Math Topics",
+      title: "Темы",
       url: "#",
       icon: IconBook,
       items: [
-        { title: "Algebra", url: "#" },
-        { title: "Geometry", url: "#" },
-        { title: "Trigonometry", url: "#" },
-        { title: "Calculus", url: "#" },
+        { title: "Алгебра", url: "#" },
+        { title: "Геометрия", url: "#" },
+        { title: "Тригонометрия", url: "#" },
+        { title: "Мат. анализ", url: "#" },
       ],
     },
     {
-      title: "Practice",
+      title: "Практика",
       url: "#",
       icon: IconCircleCheck,
       items: [
-        { title: "Problem Sets", url: "#" },
-        { title: "Mock Exams", url: "#" },
-        { title: "Previous Tasks", url: "#" },
+        { title: "Задачи", url: "#" },
+        { title: "Пробные экзамены", url: "#" },
+        { title: "История решений", url: "#" },
       ],
     },
     {
-      title: "AI Math Tutor",
-      url: "#",
-      icon: IconMessageChatbot,
-    },
-    {
-      title: "Statistics",
+      title: "Статистика",
       url: "#",
       icon: IconChartBar,
     },
   ],
   navSecondary: [
     {
-      title: "Settings",
+      title: "Настройки",
       url: "#",
       icon: IconSettings,
     },
@@ -84,16 +98,15 @@ const data = {
 
 <template>
   <Sidebar collapsible="offcanvas" class="bg-black text-white border-r-white/10">
-    <SidebarHeader>
+    <SidebarHeader class="border-b border-white/10 pb-4">
       <SidebarMenu>
         <SidebarMenuItem>
           <SidebarMenuButton
             as-child
-            class="data-[slot=sidebar-menu-button]:!p-1.5"
+            class="data-[slot=sidebar-menu-button]:!p-1.5 mb-4"
           >
             <a href="/dashboard">
-              <IconDelta class="!size-5 text-dark-blue-400" />
-              <span class="text-xl font-black font-syne tracking-tight text-white hover:text-dark-blue-400 transition-colors">commonly</span>
+              <span class="text-xl font-extrabold font-sans tracking-tight text-brand-purple hover:text-brand-purple-deep transition-colors">commonly</span>
             </a>
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -101,6 +114,7 @@ const data = {
     </SidebarHeader>
     <SidebarContent>
       <NavMain :items="data.navMain" />
+      <NavCourses :courses="selectedCourses" />
       <NavSecondary :items="data.navSecondary" class="mt-auto" />
     </SidebarContent>
     <SidebarFooter>

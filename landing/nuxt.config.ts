@@ -16,5 +16,14 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/image',
     '@nuxtjs/seo'
-  ]
+  ],
+  fonts: {
+    providers: {
+      google: false,
+    },
+  },
+  routeRules: {
+    '/dashboard': { proxy: 'http://127.0.0.1:3001/dashboard' },
+    '/dashboard/**': { proxy: 'http://127.0.0.1:3001/dashboard/**' }
+  }
 });

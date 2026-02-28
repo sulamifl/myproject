@@ -27,6 +27,8 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar'
+import { ref, onMounted, watch } from 'vue'
+import ProfileModal from '@/components/features/profile/ProfileModal.vue'
 
 interface User {
   name: string
@@ -34,9 +36,34 @@ interface User {
   avatar: string
 }
 
-defineProps<{
+const props = defineProps<{
   user: User
 }>()
+
+const currentUser = ref<User>(props.user)
+const isProfileOpen = ref(false)
+
+async function fetchUserData() {
+  const { $supabase } = useNuxtApp()
+  const { data: { user } } = await $supabase.auth.getUser()
+  if (user) {
+    currentUser.value = {
+      ...props.user,
+      name: user.user_metadata?.name || user.email?.split('@')[0] || 'Пользователь',
+      email: user.email || ''
+    }
+  }
+}
+
+onMounted(async () => {
+  await fetchUserData()
+})
+
+async function handleLogout() {
+  const { $supabase } = useNuxtApp()
+  await $supabase.auth.signOut()
+  navigateTo('/login')
+}
 
 const { isMobile } = useSidebar()
 </script>
@@ -51,22 +78,22 @@ const { isMobile } = useSidebar()
             class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
           >
             <Avatar class="h-8 w-8 rounded-lg grayscale">
-              <AvatarImage :src="user.avatar" :alt="user.name" />
+              <AvatarImage :src="currentUser.avatar" :alt="currentUser.name" />
               <AvatarFallback class="rounded-lg">
                 CN
               </AvatarFallback>
             </Avatar>
             <div class="grid flex-1 text-left text-sm leading-tight">
-              <span class="truncate font-medium">{{ user.name }}</span>
+              <span class="truncate font-medium">{{ currentUser.name }}</span>
               <span class="text-muted-foreground truncate text-xs">
-                {{ user.email }}
+                {{ currentUser.email }}
               </span>
             </div>
             <IconDotsVertical class="ml-auto size-4" />
           </SidebarMenuButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent
-          class="w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+          class="w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg bg-black border-white/10 text-white"
           :side="isMobile ? 'bottom' : 'right'"
           :side-offset="4"
           align="end"
@@ -74,41 +101,42 @@ const { isMobile } = useSidebar()
           <DropdownMenuLabel class="p-0 font-normal">
             <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
               <Avatar class="h-8 w-8 rounded-lg">
-                <AvatarImage :src="user.avatar" :alt="user.name" />
+                <AvatarImage :src="currentUser.avatar" :alt="currentUser.name" />
                 <AvatarFallback class="rounded-lg">
                   CN
                 </AvatarFallback>
               </Avatar>
               <div class="grid flex-1 text-left text-sm leading-tight">
-                <span class="truncate font-medium">{{ user.name }}</span>
+                <span class="truncate font-medium">{{ currentUser.name }}</span>
                 <span class="text-muted-foreground truncate text-xs">
-                  {{ user.email }}
+                  {{ currentUser.email }}
                 </span>
               </div>
             </div>
           </DropdownMenuLabel>
-          <DropdownMenuSeparator />
+          <DropdownMenuSeparator class="bg-white/10" />
           <DropdownMenuGroup>
-            <DropdownMenuItem>
+            <DropdownMenuItem class="focus:bg-white/10 cursor-pointer" @click="isProfileOpen = true">
               <IconUserCircle />
-              Account
+              Аккаунт
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem class="focus:bg-white/10">
               <IconCreditCard />
-              Billing
+              Подписка
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem class="focus:bg-white/10">
               <IconNotification />
-              Notifications
+              Уведомления
             </DropdownMenuItem>
           </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
+          <DropdownMenuSeparator class="bg-white/10" />
+          <DropdownMenuItem @click="handleLogout" class="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer">
             <IconLogout />
-            Log out
+            Выйти
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </SidebarMenuItem>
   </SidebarMenu>
+  <ProfileModal v-model:open="isProfileOpen" @updated="fetchUserData" />
 </template>
